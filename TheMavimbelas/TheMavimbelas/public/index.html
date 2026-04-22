@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="scroll-indicator">↓</div>
+  
+  <!-- Section 1: Welcome -->
+  <section class="full-screen welcome-section">
+    <div class="section-content">
+      <div class="welcome-text">
+        <h1 class="title">
+          <span class="title-line">Something</span>
+          <span class="title-line">Special</span>
+        </h1>
+        <p class="tagline">I built this for you</p>
+      </div>
+      <div class="scroll-hint">
+        <span>Scroll to continue</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </div>
+    <div class="section-shape shape-1"></div>
+  </section>
+
+  <!-- Section 2: Message -->
+  <section class="full-screen message-section">
+    <div class="section-content">
+      <div class="message-wrapper">
+        <h2 class="section-heading">What You Mean to Me</h2>
+        <div class="message-display">
+          <p id="userMessage" class="message-text">
+            Click edit to write what's truly in your heart...
+          </p>
+          <div class="edit-controls hidden">
+            <textarea id="messageInput" class="message-input" placeholder="Write from the heart..."></textarea>
+            <div class="edit-buttons">
+              <button class="btn btn-save" onclick="saveMessage()">Save</button>
+              <button class="btn btn-cancel" onclick="cancelEdit()">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn-edit-message" onclick="editMessage()">Edit</button>
+      </div>
+    </div>
+    <div class="section-shape shape-2"></div>
+  </section>
+
+  <!-- Section 3: Proposal -->
+  <section class="full-screen proposal-section">
+    <div class="section-content">
+      <div class="proposal-container">
+        <h2 class="proposal-heading">The Question</h2>
+        <p class="proposal-subtext">Will you be my girlfriend?</p>
+        
+        <div class="proposal-buttons">
+          <button class="btn btn-yes" onclick="answer(true)">
+            <span>Yes</span>
+            <div class="btn-glow"></div>
+          </button>
+          <button class="btn btn-maybe" onclick="answer(false)">
+            <span>Maybe Later</span>
+          </button>
+        </div>
+        
+        <div id="response" class="response-message"></div>
+      </div>
+    </div>
+    <div class="section-shape shape-3"></div>
+  </section>
+
+  <!-- Section 4: Gallery -->
+  <section class="full-screen gallery-section">
+    <div class="section-content">
+      <h2 class="section-heading">Our Memories</h2>
+      
+      <div class="gallery-container">
+        <div class="upload-zone" id="uploadArea">
+          <div class="upload-content">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p class="upload-text">Drag photos or click to upload</p>
+          </div>
+          <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+        </div>
+        
+        <div id="gallery" class="gallery-grid"></div>
+      </div>
+    </div>
+    <div class="section-shape shape-4"></div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
